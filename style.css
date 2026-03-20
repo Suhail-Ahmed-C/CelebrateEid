@@ -1,0 +1,612 @@
+  /* =============================================
+       DESIGN SYSTEM — CSS VARIABLES
+    ============================================= */
+    :root {
+      --bg-deep:      #03010f;
+      --bg-mid:       #0a0520;
+      --bg-card:      rgba(255,255,255,0.04);
+      --gold:         #c9a84c;
+      --gold-light:   #f0d080;
+      --gold-glow:    #ffdc6e;
+      --purple:       #6b3fa0;
+      --purple-light: #9b6fd4;
+      --blue-deep:    #0d1b4b;
+      --blue-mid:     #1a2a6c;
+      --star:         #e8dfc8;
+      --text-main:    #f4ead8;
+      --text-muted:   #b8a88a;
+      --glass-border: rgba(201,168,76,0.25);
+      --modal-bg:     rgba(8,4,28,0.96);
+    }
+
+    /* =============================================
+       RESET + BASE
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* =============================================
+       CANVAS BACKGROUND (stars + particles)
+    ============================================= */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* =============================================
+       SITE WRAPPER
+    ============================================= */
+    #site-wrapper {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* =============================================
+       HERO HEADER
+    ============================================= */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 1.5rem 2rem;
+      position: relative;
+    }
+
+    /* Glowing crescent moon */
+    .moon-wrap {
+      position: relative;
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 2.5rem;
+      animation: moonFloat 6s ease-in-out infinite;
+    }
+
+    .moon-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 30px rgba(201,168,76,0.9))
+              drop-shadow(0 0 70px rgba(201,168,76,0.45));
+    }
+
+    @keyframes moonFloat {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50%       { transform: translateY(-18px) rotate(3deg); }
+    }
+
+    /* Star cluster around moon */
+    .star-cluster {
+      position: absolute;
+      inset: -40px;
+      pointer-events: none;
+    }
+
+    .s {
+      position: absolute;
+      background: var(--gold-light);
+      border-radius: 50%;
+      animation: twinkle var(--d, 2s) ease-in-out infinite;
+    }
+    .s1  { width:4px; height:4px; top:10%; left:15%;  --d:2.1s; }
+    .s2  { width:3px; height:3px; top:20%; right:12%; --d:1.7s; }
+    .s3  { width:5px; height:5px; top:60%; left:8%;   --d:2.8s; }
+    .s4  { width:3px; height:3px; top:72%; right:18%; --d:1.4s; }
+    .s5  { width:4px; height:4px; top:5%;  left:50%;  --d:3.1s; }
+    .s6  { width:2px; height:2px; top:85%; left:40%;  --d:2.3s; }
+    .s7  { width:3px; height:3px; top:40%; left:2%;   --d:1.9s; }
+    .s8  { width:4px; height:4px; top:35%; right:5%;  --d:2.6s; }
+
+    @keyframes twinkle {
+      0%,100% { opacity:1; transform:scale(1); }
+      50%      { opacity:0.2; transform:scale(0.5); }
+    }
+
+    /* Hero text */
+    .hero-arabic {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.6rem, 5vw, 3rem);
+      color: var(--gold-light);
+      letter-spacing: 0.05em;
+      text-shadow: 0 0 30px rgba(201,168,76,0.7);
+      margin-bottom: 0.5rem;
+      animation: fadeSlideDown 1s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2rem, 8vw, 5.5rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 40%, #fff8dc 60%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+      text-shadow: none;
+      filter: drop-shadow(0 0 20px rgba(201,168,76,0.6));
+      animation: fadeSlideDown 1s 0.2s ease both;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 3vw, 1.45rem);
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 1rem;
+      max-width: 620px;
+      line-height: 1.7;
+      animation: fadeSlideDown 1s 0.4s ease both;
+    }
+
+    .hero-dua {
+      margin-top: 1.8rem;
+      background: rgba(201,168,76,0.07);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 1.2rem 2rem;
+      max-width: 680px;
+      font-family: 'Amiri', serif;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--gold-light);
+      line-height: 2;
+      animation: fadeSlideDown 1s 0.6s ease both;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-dua small {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 0.9em;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity:0; transform:translateY(-30px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* Scroll indicator */
+    .scroll-hint {
+      margin-top: 3rem;
+      animation: bounce 2s ease-in-out infinite;
+      color: var(--gold);
+      font-size: 1.6rem;
+      opacity: 0.6;
+    }
+    @keyframes bounce {
+      0%,100% { transform:translateY(0); }
+      50%      { transform:translateY(10px); }
+    }
+
+    /* =============================================
+       MUSIC TOGGLE (fixed)
+    ============================================= */
+    #music-btn {
+      position: fixed;
+      top: 1.2rem;
+      right: 1.2rem;
+      z-index: 900;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: rgba(10,5,32,0.85);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 18px rgba(201,168,76,0.3);
+    }
+    #music-btn:hover {
+      background: rgba(201,168,76,0.2);
+      box-shadow: 0 0 30px rgba(201,168,76,0.6);
+      transform: scale(1.1);
+    }
+    #music-btn.playing { animation: pulse-ring 1.5s ease-in-out infinite; }
+    @keyframes pulse-ring {
+      0%   { box-shadow: 0 0 0 0 rgba(201,168,76,0.6); }
+      70%  { box-shadow: 0 0 0 14px rgba(201,168,76,0); }
+      100% { box-shadow: 0 0 0 0 rgba(201,168,76,0); }
+    }
+
+    /* =============================================
+       SECTION TITLES
+    ============================================= */
+    .section-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.3rem, 4vw, 2.4rem);
+      color: var(--gold-light);
+      text-align: center;
+      margin-bottom: 0.5rem;
+      filter: drop-shadow(0 0 12px rgba(201,168,76,0.5));
+    }
+    .section-divider {
+      width: 120px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 3rem;
+    }
+
+    /* =============================================
+       GREETING CARDS GRID
+    ============================================= */
+    #cards-section {
+      padding: 5rem 1.5rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.8rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Glassmorphism card */
+    .eid-card {
+      background: var(--bg-card);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 2.2rem 1.8rem;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(.34,1.56,.64,1),
+                  box-shadow 0.35s ease,
+                  border-color 0.35s ease;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      animation: cardReveal 0.7s ease both;
+    }
+
+    /* Staggered entrance */
+    .eid-card:nth-child(1) { animation-delay:0.05s; }
+    .eid-card:nth-child(2) { animation-delay:0.12s; }
+    .eid-card:nth-child(3) { animation-delay:0.19s; }
+    .eid-card:nth-child(4) { animation-delay:0.26s; }
+    .eid-card:nth-child(5) { animation-delay:0.33s; }
+    .eid-card:nth-child(6) { animation-delay:0.40s; }
+    .eid-card:nth-child(7) { animation-delay:0.47s; }
+    .eid-card:nth-child(8) { animation-delay:0.54s; }
+
+    @keyframes cardReveal {
+      from { opacity:0; transform:translateY(40px) scale(0.92); }
+      to   { opacity:1; transform:translateY(0)    scale(1); }
+    }
+
+    .eid-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .eid-card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5),
+                  0 0 40px rgba(201,168,76,0.25);
+      border-color: var(--gold);
+    }
+
+    .eid-card:hover::before { opacity: 1; }
+
+    .eid-card:active { transform: translateY(-4px) scale(0.99); }
+
+    /* Card shimmer sweep */
+    .eid-card::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent);
+      transform: skewX(-15deg);
+      transition: left 0.6s ease;
+      pointer-events: none;
+    }
+    .eid-card:hover::after { left: 160%; }
+
+    .card-icon {
+      font-size: 3.2rem;
+      margin-bottom: 1rem;
+      display: block;
+      animation: iconBob 3s ease-in-out infinite;
+      animation-delay: calc(var(--i, 0) * 0.4s);
+    }
+    @keyframes iconBob {
+      0%,100% { transform: translateY(0)    rotate(0deg); }
+      40%      { transform: translateY(-8px) rotate(-5deg); }
+      60%      { transform: translateY(-5px) rotate(5deg); }
+    }
+
+    .card-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1rem;
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    .card-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .card-badge {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.25rem 0.9rem;
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* =============================================
+       SURPRISE BUTTON
+    ============================================= */
+    .surprise-wrap {
+      text-align: center;
+      padding: 1rem 1.5rem 5rem;
+    }
+
+    #surprise-btn {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      color: var(--bg-deep);
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+      background-size: 200% 200%;
+      border: none;
+      padding: 1rem 3rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      box-shadow: 0 6px 30px rgba(201,168,76,0.35);
+      animation: shimmerBtn 3s ease-in-out infinite;
+    }
+    @keyframes shimmerBtn {
+      0%,100% { background-position: 0% 50%; }
+      50%      { background-position: 100% 50%; }
+    }
+    #surprise-btn:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 14px 50px rgba(201,168,76,0.55);
+    }
+    #surprise-btn:active { transform: scale(0.97); }
+
+    /* =============================================
+       MODAL
+    ============================================= */
+    #eid-modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(0,0,0,0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      pointer-events: none;
+      backdrop-filter: blur(6px);
+      transition: opacity 0.4s ease;
+    }
+    #eid-modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    #eid-modal {
+      background: var(--modal-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 3rem 2.5rem;
+      max-width: 560px;
+      width: 100%;
+      position: relative;
+      transform: scale(0.8) translateY(40px);
+      transition: transform 0.45s cubic-bezier(.34,1.56,.64,1);
+      text-align: center;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.7),
+                  0 0 60px rgba(107,63,160,0.3);
+    }
+    #eid-modal-overlay.active #eid-modal {
+      transform: scale(1) translateY(0);
+    }
+
+    /* Modal top ornament */
+    .modal-ornament {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      display: block;
+      animation: orbitalSpin 8s linear infinite;
+    }
+    @keyframes orbitalSpin {
+      0%   { transform: rotate(0deg) scale(1); }
+      50%  { transform: rotate(180deg) scale(1.15); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    .modal-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.3rem, 4vw, 2rem);
+      color: var(--gold-light);
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 0 10px rgba(201,168,76,0.5));
+    }
+
+    #typing-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--text-main);
+      line-height: 1.85;
+      min-height: 120px;
+      font-style: italic;
+    }
+
+    #typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      background: var(--gold);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blink 0.8s step-end infinite;
+    }
+    @keyframes blink {
+      0%,100% { opacity:1; }
+      50%      { opacity:0; }
+    }
+
+    /* Modal action buttons */
+    .modal-actions {
+      display: flex;
+      gap: 0.8rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .modal-btn {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      letter-spacing: 0.05em;
+      padding: 0.65rem 1.6rem;
+      border-radius: 50px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-share {
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #fff;
+    }
+    .btn-share:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(37,211,102,0.4); }
+
+    .btn-copy {
+      background: rgba(201,168,76,0.15);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+    }
+    .btn-copy:hover { background: rgba(201,168,76,0.3); transform: translateY(-3px); }
+
+    .btn-next {
+      background: linear-gradient(135deg, var(--purple), var(--purple-light));
+      color: #fff;
+    }
+    .btn-next:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(107,63,160,0.5); }
+
+    .btn-close-modal {
+      position: absolute;
+      top: 1rem;
+      right: 1.2rem;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.2s, transform 0.2s;
+    }
+    .btn-close-modal:hover { color: var(--gold); transform: rotate(90deg); }
+
+    /* Modal glow blobs */
+    .modal-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      pointer-events: none;
+      opacity: 0.3;
+    }
+    .glow-purple { width:200px; height:200px; background:var(--purple); top:-50px; left:-50px; }
+    .glow-gold   { width:150px; height:150px; background:var(--gold);   bottom:-30px; right:-30px; }
+
+    /* =============================================
+       CONFETTI CANVAS
+    ============================================= */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      border-top: 1px solid rgba(201,168,76,0.1);
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+    footer .heart { color: #e74c3c; animation: heartbeat 1.2s ease-in-out infinite; }
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      20%      { transform: scale(1.3); }
+      40%      { transform: scale(1); }
+      60%      { transform: scale(1.2); }
+    }
+    footer .gold-text { color: var(--gold-light); font-family: 'Cinzel Decorative', serif; font-size: 0.85rem; }
+
+    /* =============================================
+       TOAST NOTIFICATION
+    ============================================= */
+    #toast {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(10,5,32,0.95);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 0.75rem 1.8rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      z-index: 2000;
+      opacity: 0;
+      transition: all 0.4s ease;
+      pointer-events: none;
+      backdrop-filter: blur(10px);
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =============================================
+       RESPONSIVE TWEAKS
+    ============================================= */
+    @media (max-width: 576px) {
+      .card-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .eid-card { padding: 1.5rem 1rem; }
+      .card-icon { font-size: 2.4rem; }
+      #eid-modal { padding: 2rem 1.5rem; }
+    }
